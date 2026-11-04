@@ -1,167 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>ROBOTCYB</title>
-	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-	<!-- Add Three.js library -->
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-<!-- Add favicon and touch icons -->
-
-<meta name="msapplication-TileColor" content="#ffffff">
-<meta name="msapplication-TileImage" content="icons/robotcyb-badge.jpg">
-<link rel="icon" type="image/jpeg" href="icons/robotcyb-badge.jpg?v=badge-r1">
-<link rel="apple-touch-icon" href="icons/robotcyb-badge.jpg?v=badge-r1">
-<meta name="theme-color" content="#ffffff">
-
-	<link rel="stylesheet" href="assets/legacy.css?v=builder-r1">
-<link rel="stylesheet" href="assets/ecosystem.css?v=builder-r1">
-<link rel="stylesheet" href="assets/modern.css?v=egolution-r1">
-<script src="assets/robot-mind.js?v=builder-r1"></script>
-<script defer src="assets/ecosystem.js?v=builder-r1"></script>
-<link rel="canonical" href="https://robotcyb.ai/">
-<meta name="description" content="Robotcyb: local AI, open-source experiments and the living world of CicadaFarm.">
-<link rel="alternate" type="application/json" href="data/projects.json" title="Robotcyb project catalogue">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ROBOTCYB","url":"https://robotcyb.ai/","inLanguage":["en","ru","zh-CN"],"description":"Local AI, open-source experiments and the living world of CicadaFarm."}</script>
-<link rel="stylesheet" href="assets/builder.css?v=builder-r1">
+<!doctype html>
+<html lang="ru">
+<head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-vOQ6ZyupeuLJy/tCvPz4kv7/S0EeFG2tDxzW9wcBqUU=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob: https://api.robotcyb.ai; connect-src &#x27;self&#x27; https://api.robotcyb.ai; font-src &#x27;self&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;"><base href="/"><script src="/public-config.js"></script><script src="/public-transport.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход · RobotCYB</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#030907;color:#eafff2}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:48px 24px;background:radial-gradient(ellipse at 50% 50%,#0c211470,transparent 58%),#030907}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.78}
+form{position:relative;width:100%;max-width:390px;margin:0;z-index:1}form:before{content:"";position:absolute;inset:-50px -70px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#030907f5 15%,#030907c9 45%,transparent 72%)}
+.brand{margin:0 0 14px;color:#8fffba;letter-spacing:.32em;font-size:12px;font-weight:650}.brand i{font-style:normal;color:#dcffe8}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.2em;color:#719987;margin-bottom:45px}
+h1{font-size:36px;font-weight:450;letter-spacing:-1.5px;margin:0 0 12px;text-shadow:0 0 30px #4dff8c45}.intro{font-size:13px;line-height:1.6;color:#8eac9c;margin:0 0 42px}
+.field{position:relative;display:block;margin:30px 0 36px;padding-bottom:12px}.caption{display:flex;align-items:center;gap:13px;font-size:12px;letter-spacing:.06em;color:#b8d5c4}.symbol{font:italic 25px Georgia,serif;color:#74ffa4;text-shadow:0 0 15px #45ff7b70;width:24px;text-align:center}
+input{display:block;width:100%;font:inherit;font-size:18px;color:#eafff2;border:0;outline:none;border-radius:0;background:transparent;padding:12px 0 10px 37px;min-height:50px;caret-color:#79ff9e}input::placeholder{color:#4e6d5a;font-size:14px}input:-webkit-autofill{-webkit-text-fill-color:#eafff2;box-shadow:0 0 0 1000px #051009 inset}
+.water{position:absolute;bottom:0;left:0;right:0;height:22px;overflow:hidden;pointer-events:none;border-bottom:1px solid #4cff7938}.water svg{display:block;width:200%;height:22px;filter:drop-shadow(0 0 3px #52ff88);animation:flow 8s linear infinite;opacity:.75}.field:nth-of-type(2) .water svg{animation-direction:reverse;animation-duration:10s}.field:focus-within .water{border-bottom-color:#a1ffc0}.field:focus-within svg{opacity:1;filter:drop-shadow(0 0 5px #58ff8c)}
+button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;margin-top:42px;padding:10px 4px;border:0;border-bottom:1px solid #65ff9670;background:transparent;color:#beffd2;font:inherit;font-size:15px;letter-spacing:.1em;cursor:pointer}button .arrow{font:38px Georgia,serif;color:#8dffaf;text-shadow:0 0 20px #4fff9270;transition:transform .2s}button:hover .arrow{transform:translateX(8px)}button:hover{color:#fff;border-bottom-color:#aaffc5}button:focus-visible{outline:1px solid #b5ffd0;outline-offset:7px}input:focus-visible{outline:none}button:disabled{opacity:.5;cursor:wait}
+p[role=status]{color:#ffd0c9;font-size:13px;line-height:1.6;margin-top:20px}p:empty{display:none}.foot{display:flex;align-items:center;gap:9px;margin-top:30px;color:#6e997e;font:10px ui-monospace,monospace;letter-spacing:.04em;line-height:1.6}.foot:before{content:"";width:4px;height:4px;flex-shrink:0;border-radius:50%;background:#72ffa0;box-shadow:0 0 9px #72ffa0}
+.login-language{position:fixed;top:18px;right:22px;z-index:3;font-size:10px;color:#9ab8a4;display:flex;align-items:center;gap:10px}.login-language select{font:inherit;color:#baffcc;background:#07140d;border:1px solid #366247;border-radius:12px;padding:8px}.motion{position:fixed;right:22px;bottom:18px;width:auto;min-height:36px;padding:7px 10px;margin:0;border:1px solid #366247;border-radius:20px;color:#9ab8a4;font-size:10px;letter-spacing:0;background:#030907d9;z-index:2}.paused .water svg{animation-play-state:paused}
+@keyframes flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:480px){body{padding:48px 28px 80px}h1{font-size:32px}.eyebrow{margin-bottom:34px}.intro{margin-bottom:32px}.motion{right:14px;bottom:12px}form:before{inset:-35px -25px}}
+@media(prefers-reduced-motion:reduce){.water svg{animation:none}button .arrow{transition:none}}
+</style>
 </head>
-
 <body>
-<header class="ecosystem-header"><a class="ecosystem-identity" href="./"><span class="identity-orbit">✧</span><span>ROBOTCYB<small>one ecosystem · two worlds</small></span></a><nav aria-label="Main navigation"><a href="#project">Project</a><a href="#ecosystem">Ecosystem</a><a href="#build">Build</a><a href="#token">Token</a></nav><div class="header-tools"><select data-language aria-label="Language" data-i18n-skip><option value="en">EN</option><option value="ru">RU</option><option value="zh-CN">中文</option></select><a class="agent-version" href="agents/" title="Agent-readable version ↗">AI ↗</a><button class="ecosystem-chat-button" onclick="toggleEcosystemChat()">Chat</button></div></header>
-<canvas id="cyberCanvas"></canvas>
-<main class="hub-main"><section class="hero" id="project"><div class="hero-copy"><span class="eyebrow">AN OPEN EXPERIMENT IN TECHNOLOGY & LIFE</span><h1>ROBOTCYB</h1><p class="legacy-motto">frontier of AGE in the age of singularity</p><h2>Build the digital.<br>Grow the living.</h2><p class="hero-description">A space for local AI, open-source experiments and the living world of CicadaFarm. Explore the tools. Meet the robot. Follow what is being built.</p><p class="meme-intent">Born as a meme. Growing toward a useful reality.</p><div class="hero-actions"><button class="primary" onclick="toggleEcosystemChat()">Talk to Robotcyb <span>↗</span></button><a href="#ecosystem">Explore ecosystem <span>↓</span></a></div><div class="hero-meta"><span>OPEN SOURCE</span><span>LOCAL AI</span><span>REAL FARM</span></div></div><div class="hero-scene" aria-hidden="true"><span class="scene-caption">THE ROBOTCYB CORE · INTERACTIVE EXPERIMENT</span></div></section>
-<section class="ecosystem-section" id="ecosystem"><div class="section-heading"><div><span class="eyebrow">CONNECTED WORLDS</span><h2>One ecosystem.<br>Different ways to build.</h2></div><p>Working experiences and open experiments. Each project keeps its own identity.</p></div><div class="project-grid"><a class="farm-project ecosystem-portal" href="https://cicadafarm.pages.dev/?from=robotcyb&amp;portalv=builder-r1" data-star-portal data-world="CICADAFARM"><div><span class="project-state">LIVE EXPERIENCE</span><h3>CicadaFarm</h3><p>A living farm, an interactive digital twin and a market for real farm goods.</p><span class="project-link">Enter the farm ↗</span></div><span class="farm-orbit" aria-hidden="true">✧</span></a><a class="project-tile" href="https://github.com/c1cad4/robotcyb" target="_blank" rel="noopener"><span class="project-state">OPEN EXPERIMENT</span><h3>Robotcyb</h3><p>The cosmic interface, local AI companion and source code behind this world.</p><span class="project-link">Explore source ↗</span></a><a class="project-tile ecosystem-portal" href="https://cicadafarm.pages.dev/egolution/" data-star-portal data-world="EGOLUTION"><span class="project-state">BROWSER GAME</span><h3>Egolution</h3><p>From the Big Bang to ROBOTCYB. Collect light, choose your adaptations and awaken a cosmic mind.</p><span class="project-link">Begin your evolution ↗</span></a><a class="project-tile" href="https://github.com/c1cad4" target="_blank" rel="noopener"><span class="project-state">RESEARCH & DEVELOPMENT</span><h3>Cyb projects</h3><p>Explore the public repositories. A repository is an experiment, not a promise of a finished product.</p><span class="project-link">Browse projects ↗</span></a></div></section>
-<section id="build" class="builder-section"><div id="robotBuilder"></div></section>
-<section id="token" class="token-section"><div class="section-heading"><div><span class="eyebrow">SOLANA · ROBOTCYB</span><h2>Token & transparency</h2></div><p>ROBOTCYB and CICADAFARM have separate tokens. Verify the contract before using any market link.</p></div><div class="contract-row"><div><small>ROBOTCYB CONTRACT</small><code>8WZiguAp8NyFnwm8Z97k6sCbSRCWaW1YYXKeCTpupump</code></div><button data-copy-contract>Copy contract</button></div><div class="token-links-grid" id="tokenLinks"></div><small class="market-note">External market and security tools. A tool link is not a security guarantee.</small></section>
-<footer class="hub-footer"><span>ROBOTCYB · BUILD, GROW, EVOLVE.</span><a href="https://t.me/robotcyb" target="_blank" rel="noopener">Telegram ↗</a><a href="https://x.com/robot_cyb" target="_blank" rel="noopener">X ↗</a><a href="https://cicadafarm.pages.dev/" data-star-portal data-world="CICADAFARM">CicadaFarm ↗</a></footer></main>
+<label class="login-language">Язык / Language / 语言 <select id="loginLanguage" aria-label="Язык интерфейса / Interface language / 界面语言"><option value="ru">Русский</option><option value="en">English</option><option value="zh">中文</option></select></label>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<form>
+<div class="brand">ROBOT<i>CYB</i></div><div class="eyebrow">PERSONAL SPACE / ЛИЧНОЕ ПРОСТРАНСТВО</div>
+<h1>Точка соединения</h1><p class="intro">Войдите в свой RobotCYB</p>
+<label class="field"><span class="caption"><span class="symbol" aria-hidden="true">u</span>Логин</span><input name="username" autocomplete="username" placeholder="Ваш логин" required spellcheck="false" autocapitalize="none"><span class="water" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><defs><pattern id="wave-u" width="120" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 Q30 5 60 20 T120 20" fill="none" stroke="#79ffa4" stroke-width="1.5"/></pattern></defs><rect width="1200" height="40" fill="url(#wave-u)"/></svg></span></label>
+<label class="field"><span class="caption"><span class="symbol" aria-hidden="true">κ</span>Пароль</span><input name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required><span class="water" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><defs><pattern id="wave-k" width="120" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 Q30 5 60 20 T120 20" fill="none" stroke="#79ffa4" stroke-width="1.5"/></pattern></defs><rect width="1200" height="40" fill="url(#wave-k)"/></svg></span></label>
+<button type="submit"><span>Войти</span><span class="arrow" aria-hidden="true">↦</span></button>
+<p role="status" aria-live="polite"></p><div class="foot">Зашифрованное хранилище · Личный доступ</div>
+</form>
 
-	<!-- Chat Interface -->
-	<div class="chat-container">
-		<div class="chat-header">
-			<div class="chat-title">ROBOTCYB · AI COMPANION</div>
-			<button class="chat-close">×</button>
-	</div>
-		<div class="robot-ai-tools"><small data-ai-status role="status">AI warming up · ~300 MB · WebGPU required</small><button onclick="RobotMind.load()">RETRY AI</button><button onclick="RobotMind.stop()">STOP AI</button></div>
-        <div class="chat-prompts"><button data-prompt="What is Robotcyb?">What is Robotcyb?</button><button data-prompt="How are Robotcyb and CicadaFarm linked?">Explore the ecosystem</button><button data-prompt="CicadaFarm honey and hive rental">Visit the farm</button></div><div class="chat-messages" data-i18n-skip>
-			<div class="message ai" data-greeting>Hello! I'm your agent. How can I help you today?</div>
-	</div>
-		<div class="chat-input">
-			<input type="text" placeholder="Type your message...">
-			<button>Send</button>
-		</div>
-	</div>
+<script>
+const loginCopies={ru:{heading:'Точка соединения',intro:'Войдите в свой RobotCYB',user:'Логин',password:'Пароль',userHint:'Ваш логин',passwordHint:'Ваш пароль',enter:'Войти',foot:'Зашифрованное хранилище · Личный доступ',eyebrow:'PERSONAL SPACE / ЛИЧНОЕ ПРОСТРАНСТВО',error:'Не удалось войти. Проверьте логин и пароль или повторите позже.',network:'Нет соединения. Повторите вход.',pause:'Приостановить фон',resume:'Включить фон'},en:{heading:'Point of connection',intro:'Sign in to your RobotCYB',user:'Username',password:'Password',userHint:'Your username',passwordHint:'Your password',enter:'Sign in',foot:'Encrypted storage · Personal access',eyebrow:'PERSONAL SPACE',error:'Unable to sign in. Check your username and password or try again later.',network:'No connection. Please try again.',pause:'Pause background',resume:'Enable background'},zh:{heading:'连接之点',intro:'登录你的 RobotCYB',user:'用户名',password:'密码',userHint:'你的用户名',passwordHint:'你的密码',enter:'登录',foot:'加密存储 · 个人访问',eyebrow:'个人空间',error:'无法登录。请检查用户名和密码，或稍后重试。',network:'连接失败，请重试。',pause:'暂停背景动画',resume:'开启背景动画'}};
+let loginLanguage='ru';try{loginLanguage=localStorage.getItem('robotcyb-ui-language')||'ru';}catch{}if(!loginCopies[loginLanguage])loginLanguage='ru';
+const loginText=key=>loginCopies[loginLanguage][key],languageChoice=document.getElementById('loginLanguage');languageChoice.value=loginLanguage;
+function translateLogin(){document.documentElement.lang=loginLanguage;document.title=loginText('enter')+' · RobotCYB';document.querySelector('h1').textContent=loginText('heading');document.querySelector('.intro').textContent=loginText('intro');document.querySelector('.eyebrow').textContent=loginText('eyebrow');document.querySelectorAll('.caption')[0].lastChild.textContent=loginText('user');document.querySelectorAll('.caption')[1].lastChild.textContent=loginText('password');document.querySelector('[name=username]').placeholder=loginText('userHint');document.querySelector('[name=password]').placeholder=loginText('passwordHint');document.querySelector('button[type=submit] span').textContent=loginText('enter');document.querySelector('.foot').textContent=loginText('foot');document.querySelector('[role=status]').textContent='';window.dispatchEvent(new Event('robotcyb-interface-language'));}
+languageChoice.onchange=()=>{loginLanguage=languageChoice.value;try{localStorage.setItem('robotcyb-ui-language',loginLanguage);}catch{}translateLogin();};translateLogin();
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();let f=e.target,b=f.querySelector('button'),p=f.querySelector('p[role=status]');b.disabled=true;try{let r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:f.username.value,password:f.password.value})});f.password.value='';if(r.ok){window.dispatchEvent(new Event('robotcyb-login-complete'));location.replace('/platform/');}else p.textContent=loginText('error')}catch{p.textContent=loginText('network')}finally{b.disabled=false}};
+(()=>{
+ const canvas=document.getElementById('cosmos'),ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ let w=0,h=0,stars=[],particles=[],targets=[],raf=0,paused=false,clock=0,last=0,next=0,phase=0;
+ const words=['ROBOTCYB','СВЯЗЬ','CONNECT','连接','∞','∑','СВЕТ','未来'];
+ function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:w<600?75:155},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1+.3,p:Math.random()*6.28}));particles=Array.from({length:w<600?150:280},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()+.5}));next=0;}
+ function shape(){
+  const small=w<700,cx=small?w*.5:(phase%2?w*.18:w*.82),cy=small?(phase%2?h*.12:h*.86):h*(.25+Math.random()*.5),size=Math.min(w*(small?.55:.3),310),points=[];
+  if(phase%3===0){const off=document.createElement('canvas');off.width=440;off.height=100;const c=off.getContext('2d');c.font='600 56px sans-serif';c.textAlign='center';c.fillStyle='white';c.fillText(words[Math.floor(Math.random()*words.length)],220,70);const pixels=c.getImageData(0,0,440,100).data;for(let y=0;y<100;y+=4)for(let x=0;x<440;x+=4)if(pixels[(y*440+x)*4+3]>128)points.push({x:cx+(x-220)*size/440,y:cy+(y-50)*size/440});}
+  else for(let i=0;i<particles.length;i++){const a=i/particles.length*Math.PI*2;let x,y;if(phase%3===1){const turn=a*3,rad=size*.35*Math.sin(a);x=Math.cos(turn)*rad;y=Math.cos(a)*size*.3;}else{const t=i/particles.length*3,edge=Math.floor(t),f=t-edge,verts=[[0,-.4],[.4,.3],[-.4,.3]];x=(verts[edge][0]*(1-f)+verts[(edge+1)%3][0]*f)*size;y=(verts[edge][1]*(1-f)+verts[(edge+1)%3][1]*f)*size;}points.push({x:cx+x,y:cy+y});}
+  targets=particles.map((_,i)=>points.length?points[Math.floor(i*points.length/particles.length)]:{x:cx,y:cy});phase++;next=clock+7000;
+ }
+ function draw(time){const dt=last?Math.min(time-last,60):16;last=time;clock+=dt;if(clock>=next)shape();ctx.clearRect(0,0,w,h);
+  for(const s of stars){const a=.18+.35*(.5+.5*Math.sin(clock*.0005+s.p));ctx.fillStyle=`rgba(160,255,196,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
+  particles.forEach((p,i)=>{const t=targets[i];p.x+=(t.x-p.x)*Math.min(dt*.0018,.12);p.y+=(t.y-p.y)*Math.min(dt*.0018,.12);const near=Math.abs(p.x-w*.5)<230&&Math.abs(p.y-h*.5)<260;ctx.fillStyle=near?'rgba(92,255,144,.06)':'rgba(92,255,144,.42)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});
+  raf=0;if(!paused&&!document.hidden)raf=requestAnimationFrame(draw);
+ }
+ function sync(){cancelAnimationFrame(raf);raf=0;last=0;document.body.classList.toggle('paused',paused);if(!document.hidden){if(paused)draw(performance.now());else raf=requestAnimationFrame(draw);}}
+ window.addEventListener('robotcyb-interface-language',sync);document.addEventListener('visibilitychange',sync);let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{resize();sync();},120);});addEventListener('pagehide',()=>cancelAnimationFrame(raf));resize();sync();
+})();
 
-	<div class="security-links">
-		<a href="https://gopluslabs.io/token-security/solana/8WZiguAp8NyFnwm8Z97k6sCbSRCWaW1YYXKeCTpupump"
-			target="_blank">🔐 Token Security Check</a>
-		<a href="https://rugcheck.xyz/tokens/8WZiguAp8NyFnwm8Z97k6sCbSRCWaW1YYXKeCTpupump" target="_blank">🔎
-			RugCheck</a>
-		<a href="https://github.com/c1cad4/robotcyb" target="_blank">🔗 View ROBOTCYB on GitHub</a>
-	</div>
-
-	<div class="buy-links">
-		<h3>Buy ROBOTCYB</h3>
-		<a href="https://gmgn.ai/sol/token/8WZiguAp8NyFnwm8Z97k6sCbSRCWaW1YYXKeCTpupump" target="_blank">Buy on GMGN</a>
-		<a href="https://web3.okx.com/ru/token/solana/8WZiguAp8NyFnwm8Z97k6sCbSRCWaW1YYXKeCTpupump" target="_blank">Buy on OKX</a>
-		<a href="https://www.mexc.com/ru-RU/dex/trade?pair_ca=6pQd4VkSN35X4MGNPHjPbA6KgF8zxGj9K7cUkfNCjKHP&chain_id=100000&token_ca=8WZiguAp8NyFnwm8Z97k6sCbSRCWaW1YYXKeCTpupump&base_token_ca=So11111111111111111111111111111111111111112"
-			target="_blank">Buy on MEXC</a>
-	</div>
-
-	<div class="market-links">
-		<h3>Market Data</h3>
-		<a href="https://dexscreener.com/solana/6pqd4vksn35x4mgnphjpba6kgf8zxgj9k7cukfncjkhp"
-			target="_blank">DexScreener</a>
-		<a href="https://www.geckoterminal.com/solana/pools/6pQd4VkSN35X4MGNPHjPbA6KgF8zxGj9K7cUkfNCjKHP"
-			target="_blank">GeckoTerminal</a>
-	</div>
-
-	<div class="social-links">
-		<a href="https://t.me/robotcyb" target="_blank">TG</a>
-		<a href="https://x.com/robot_cyb" target="_blank">X</a>
-	</div>
-
-	<div class="toast" id="walletToast">✅ Wallet Connected</div>
-
-	<!-- Audio elements -->
-	<audio id="clickSound" preload="auto">
-		<source src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3" type="audio/mpeg">
-	</audio>
-	<audio id="hoverSound" preload="auto">
-		<source src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" type="audio/mpeg">
-	</audio>
-	<audio id="ambientSound" loop preload="auto">
-		<source src="https://assets.mixkit.co/active_storage/sfx/123/123-preview.mp3" type="audio/mpeg">
-	</audio>
-
-	<!-- Theme toggle button -->
-	<button id="themeToggle">🌓</button>
-
-	<!-- Community Sentiment component -->
-	<div class="sentiment-container" id="sentimentContainer">
-		<div class="sentiment-title">CS</div>
-		<div class="sentiment-bar-container">
-			<div class="sentiment-bar" id="sentimentBar"></div>
-		</div>
-		<div class="sentiment-buttons">
-			<button class="sentiment-button" id="negativeBtn">💩</button>
-			<button class="sentiment-button" id="positiveBtn">🚀</button>
-		</div>
-		<div class="sentiment-stats">
-			<span id="negativeCount">0</span>
-			<span id="positiveCount">0</span>
-		</div>
-	</div>
-
-	<!-- Ambient sound toggle button -->
-	<button id="ambientToggle">🌌</button>
-
-	<div class="oracle-popup">
-		<button class="oracle-close">×</button>
-		<div class="oracle-chat"><small data-ai-status role="status">AI warming up in the background…</small>
-			<div class="oracle-header">
-				<div class="oracle-title">🤖 RobotCyb Oracle</div>
-			</div>
-			<div class="oracle-modes">
-				<div class="oracle-mode active" data-mode="prophet">🔮 Prophet</div>
-				<div class="oracle-mode" data-mode="lab">🧪 Lab</div>
-				<div class="oracle-mode" data-mode="action">🔥 Action</div>
-			</div>
-			<div class="oracle-messages"></div>
-			<div class="oracle-input">
-				<input type="text" placeholder="Ask RobotCyb...">
-				<button>Send</button>
-			</div>
-		</div>
-	</div>
-
-	<!-- Add donation button and panel -->
-	<button class="donation-button" id="donationButton">
-		💰 Support RobotCyb
-	</button>
-	<div class="donation-panel" id="donationPanel">
-		<div class="donation-title">💰 Support RobotCyb's Development</div>
-		<div class="wallet-address">
-			<span>robotcyb</span>
-			<button class="copy-button" data-address="ARxc7VD9vXBWLtrRxEGyM3cwRPmqxcWu6s9gjgUvzwwP">Copy</button>
-		</div>
-		<div class="wallet-address">
-			<span>sol</span>
-			<button class="copy-button" data-address="ARxc7VD9vXBWLtrRxEGyM3cwRPmqxcWu6s9gjgUvzwwP">Copy</button>
-		</div>
-		<div class="wallet-address">
-			<span>boot</span>
-			<button class="copy-button" data-address="bostrom1fc5czgfd500s7ur6tw75yvfztqg0zrgw6tq3xq">Copy</button>
-		</div>
-	</div>
-
-<script src="assets/runtime.js?v=builder-r1"></script><script src="assets/legacy-runtime.js?v=builder-r1"></script>
-<script src="assets/modern.js?v=builder-r1"></script>
-<script src="assets/locales.js?v=egolution-r1"></script><script src="assets/builder-core.js?v=builder-r1"></script><script src="assets/builder.js?v=builder-r1"></script>
-<script src="assets/i18n.js?v=builder-r1"></script>
-</body>
-
-</html>
+// Locally synthesized ambient pad; browser autoplay policy remains authoritative.
+(()=>{
+ let context=null,disposed=false,watchdog=null;
+ const onLogin=()=>['/','/login','/login/'].includes(location.pathname);
+ function create(){
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;const next=new Audio();
+  const master=next.createGain(),filter=next.createBiquadFilter();master.gain.setValueAtTime(0,next.currentTime);master.gain.linearRampToValueAtTime(.9,next.currentTime+2);filter.type='lowpass';filter.frequency.value=850;filter.Q.value=.3;filter.connect(master);master.connect(next.destination);
+  [130.813,195.998,261.626,391.995].forEach((frequency,i)=>{const tone=next.createOscillator(),volume=next.createGain(),drift=next.createOscillator(),depth=next.createGain();tone.type='sine';tone.frequency.value=frequency;tone.detune.value=[-3,2,-2,3][i];volume.gain.value=.007;drift.frequency.value=.025+i*.007;depth.gain.value=.002;drift.connect(depth);depth.connect(volume.gain);tone.connect(volume);volume.connect(filter);tone.start();drift.start();});return next;
+ }
+ async function start(){if(disposed||document.hidden||!onLogin())return;try{if(watchdog===null)watchdog=window.setInterval(()=>{if(!onLogin())leave();},250);const current=context||=create();if(current&&current.state!=='running')await current.resume();if(current&&(disposed||document.hidden||!onLogin()||current!==context))await current.close();}catch{/* Retry only on a later normal user interaction. */}}
+ function stop(){const previous=context;context=null;previous?.close().catch(()=>{});}
+ document.addEventListener('pointerdown',start,true);document.addEventListener('keydown',start,true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)context?.suspend().catch(()=>{});else start();});
+ const leave=()=>{disposed=true;if(watchdog!==null){window.clearInterval(watchdog);watchdog=null;}stop();};
+ window.addEventListener('robotcyb-login-complete',leave);window.addEventListener('pagehide',leave);
+ window.addEventListener('pageshow',event=>{if(event.persisted){disposed=false;start();}});start();
+})();
+</script>
+</body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-vOQ6ZyupeuLJy/tCvPz4kv7/S0EeFG2tDxzW9wcBqUU=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob: https://api.robotcyb.ai; connect-src &#x27;self&#x27; https://api.robotcyb.ai; font-src &#x27;self&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;"><base href="/"><script src="/public-config.js"></script><script src="/public-transport.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход · RobotCYB</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#030907;color:#eafff2}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:48px 24px;background:radial-gradient(ellipse at 50% 50%,#0c211470,transparent 58%),#030907}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.78}
+form{position:relative;width:100%;max-width:390px;margin:0;z-index:1}form:before{content:"";position:absolute;inset:-50px -70px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#030907f5 15%,#030907c9 45%,transparent 72%)}
+.brand{margin:0 0 14px;color:#8fffba;letter-spacing:.32em;font-size:12px;font-weight:650}.brand i{font-style:normal;color:#dcffe8}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.2em;color:#719987;margin-bottom:45px}
+h1{font-size:36px;font-weight:450;letter-spacing:-1.5px;margin:0 0 12px;text-shadow:0 0 30px #4dff8c45}.intro{font-size:13px;line-height:1.6;color:#8eac9c;margin:0 0 42px}
+.field{position:relative;display:block;margin:30px 0 36px;padding-bottom:12px}.caption{display:flex;align-items:center;gap:13px;font-size:12px;letter-spacing:.06em;color:#b8d5c4}.symbol{font:italic 25px Georgia,serif;color:#74ffa4;text-shadow:0 0 15px #45ff7b70;width:24px;text-align:center}
+input{display:block;width:100%;font:inherit;font-size:18px;color:#eafff2;border:0;outline:none;border-radius:0;background:transparent;padding:12px 0 10px 37px;min-height:50px;caret-color:#79ff9e}input::placeholder{color:#4e6d5a;font-size:14px}input:-webkit-autofill{-webkit-text-fill-color:#eafff2;box-shadow:0 0 0 1000px #051009 inset}
+.water{position:absolute;bottom:0;left:0;right:0;height:22px;overflow:hidden;pointer-events:none;border-bottom:1px solid #4cff7938}.water svg{display:block;width:200%;height:22px;filter:drop-shadow(0 0 3px #52ff88);animation:flow 8s linear infinite;opacity:.75}.field:nth-of-type(2) .water svg{animation-direction:reverse;animation-duration:10s}.field:focus-within .water{border-bottom-color:#a1ffc0}.field:focus-within svg{opacity:1;filter:drop-shadow(0 0 5px #58ff8c)}
+button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;margin-top:42px;padding:10px 4px;border:0;border-bottom:1px solid #65ff9670;background:transparent;color:#beffd2;font:inherit;font-size:15px;letter-spacing:.1em;cursor:pointer}button .arrow{font:38px Georgia,serif;color:#8dffaf;text-shadow:0 0 20px #4fff9270;transition:transform .2s}button:hover .arrow{transform:translateX(8px)}button:hover{color:#fff;border-bottom-color:#aaffc5}button:focus-visible{outline:1px solid #b5ffd0;outline-offset:7px}input:focus-visible{outline:none}button:disabled{opacity:.5;cursor:wait}
+p[role=status]{color:#ffd0c9;font-size:13px;line-height:1.6;margin-top:20px}p:empty{display:none}.foot{display:flex;align-items:center;gap:9px;margin-top:30px;color:#6e997e;font:10px ui-monospace,monospace;letter-spacing:.04em;line-height:1.6}.foot:before{content:"";width:4px;height:4px;flex-shrink:0;border-radius:50%;background:#72ffa0;box-shadow:0 0 9px #72ffa0}
+.login-language{position:fixed;top:18px;right:22px;z-index:3;font-size:10px;color:#9ab8a4;display:flex;align-items:center;gap:10px}.login-language select{font:inherit;color:#baffcc;background:#07140d;border:1px solid #366247;border-radius:12px;padding:8px}.motion{position:fixed;right:22px;bottom:18px;width:auto;min-height:36px;padding:7px 10px;margin:0;border:1px solid #366247;border-radius:20px;color:#9ab8a4;font-size:10px;letter-spacing:0;background:#030907d9;z-index:2}.paused .water svg{animation-play-state:paused}
+@keyframes flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:480px){body{padding:48px 28px 80px}h1{font-size:32px}.eyebrow{margin-bottom:34px}.intro{margin-bottom:32px}.motion{right:14px;bottom:12px}form:before{inset:-35px -25px}}
+@media(prefers-reduced-motion:reduce){.water svg{animation:none}button .arrow{transition:none}}
+</style>
+</head>
+<body>
+<label class="login-language">Язык / Language / 语言 <select id="loginLanguage" aria-label="Язык интерфейса / Interface language / 界面语言"><option value="ru">Русский</option><option value="en">English</option><option value="zh">中文</option></select></label>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<form>
+<div class="brand">ROBOT<i>CYB</i></div><div class="eyebrow">PERSONAL SPACE / ЛИЧНОЕ ПРОСТРАНСТВО</div>
+<h1>Точка соединения</h1><p class="intro">Войдите в свой RobotCYB</p>
+<label class="field"><span class="caption"><span class="symbol" aria-hidden="true">u</span>Логин</span><input name="username" autocomplete="username" placeholder="Ваш логин" required spellcheck="false" autocapitalize="none"><span class="water" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><defs><pattern id="wave-u" width="120" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 Q30 5 60 20 T120 20" fill="none" stroke="#79ffa4" stroke-width="1.5"/></pattern></defs><rect width="1200" height="40" fill="url(#wave-u)"/></svg></span></label>
+<label class="field"><span class="caption"><span class="symbol" aria-hidden="true">κ</span>Пароль</span><input name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required><span class="water" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><defs><pattern id="wave-k" width="120" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 Q30 5 60 20 T120 20" fill="none" stroke="#79ffa4" stroke-width="1.5"/></pattern></defs><rect width="1200" height="40" fill="url(#wave-k)"/></svg></span></label>
+<button type="submit"><span>Войти</span><span class="arrow" aria-hidden="true">↦</span></button>
+<p role="status" aria-live="polite"></p><div class="foot">Зашифрованное хранилище · Личный доступ</div>
+</form>
+
+<script>
+const loginCopies={ru:{heading:'Точка соединения',intro:'Войдите в свой RobotCYB',user:'Логин',password:'Пароль',userHint:'Ваш логин',passwordHint:'Ваш пароль',enter:'Войти',foot:'Зашифрованное хранилище · Личный доступ',eyebrow:'PERSONAL SPACE / ЛИЧНОЕ ПРОСТРАНСТВО',error:'Не удалось войти. Проверьте логин и пароль или повторите позже.',network:'Нет соединения. Повторите вход.',pause:'Приостановить фон',resume:'Включить фон'},en:{heading:'Point of connection',intro:'Sign in to your RobotCYB',user:'Username',password:'Password',userHint:'Your username',passwordHint:'Your password',enter:'Sign in',foot:'Encrypted storage · Personal access',eyebrow:'PERSONAL SPACE',error:'Unable to sign in. Check your username and password or try again later.',network:'No connection. Please try again.',pause:'Pause background',resume:'Enable background'},zh:{heading:'连接之点',intro:'登录你的 RobotCYB',user:'用户名',password:'密码',userHint:'你的用户名',passwordHint:'你的密码',enter:'登录',foot:'加密存储 · 个人访问',eyebrow:'个人空间',error:'无法登录。请检查用户名和密码，或稍后重试。',network:'连接失败，请重试。',pause:'暂停背景动画',resume:'开启背景动画'}};
+let loginLanguage='ru';try{loginLanguage=localStorage.getItem('robotcyb-ui-language')||'ru';}catch{}if(!loginCopies[loginLanguage])loginLanguage='ru';
+const loginText=key=>loginCopies[loginLanguage][key],languageChoice=document.getElementById('loginLanguage');languageChoice.value=loginLanguage;
+function translateLogin(){document.documentElement.lang=loginLanguage;document.title=loginText('enter')+' · RobotCYB';document.querySelector('h1').textContent=loginText('heading');document.querySelector('.intro').textContent=loginText('intro');document.querySelector('.eyebrow').textContent=loginText('eyebrow');document.querySelectorAll('.caption')[0].lastChild.textContent=loginText('user');document.querySelectorAll('.caption')[1].lastChild.textContent=loginText('password');document.querySelector('[name=username]').placeholder=loginText('userHint');document.querySelector('[name=password]').placeholder=loginText('passwordHint');document.querySelector('button[type=submit] span').textContent=loginText('enter');document.querySelector('.foot').textContent=loginText('foot');document.querySelector('[role=status]').textContent='';window.dispatchEvent(new Event('robotcyb-interface-language'));}
+languageChoice.onchange=()=>{loginLanguage=languageChoice.value;try{localStorage.setItem('robotcyb-ui-language',loginLanguage);}catch{}translateLogin();};translateLogin();
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();let f=e.target,b=f.querySelector('button'),p=f.querySelector('p[role=status]');b.disabled=true;try{let r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:f.username.value,password:f.password.value})});f.password.value='';if(r.ok){window.dispatchEvent(new Event('robotcyb-login-complete'));location.replace('/platform/');}else p.textContent=loginText('error')}catch{p.textContent=loginText('network')}finally{b.disabled=false}};
+(()=>{
+ const canvas=document.getElementById('cosmos'),ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ let w=0,h=0,stars=[],particles=[],targets=[],raf=0,paused=false,clock=0,last=0,next=0,phase=0;
+ const words=['ROBOTCYB','СВЯЗЬ','CONNECT','连接','∞','∑','СВЕТ','未来'];
+ function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:w<600?75:155},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1+.3,p:Math.random()*6.28}));particles=Array.from({length:w<600?150:280},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()+.5}));next=0;}
+ function shape(){
+  const small=w<700,cx=small?w*.5:(phase%2?w*.18:w*.82),cy=small?(phase%2?h*.12:h*.86):h*(.25+Math.random()*.5),size=Math.min(w*(small?.55:.3),310),points=[];
+  if(phase%3===0){const off=document.createElement('canvas');off.width=440;off.height=100;const c=off.getContext('2d');c.font='600 56px sans-serif';c.textAlign='center';c.fillStyle='white';c.fillText(words[Math.floor(Math.random()*words.length)],220,70);const pixels=c.getImageData(0,0,440,100).data;for(let y=0;y<100;y+=4)for(let x=0;x<440;x+=4)if(pixels[(y*440+x)*4+3]>128)points.push({x:cx+(x-220)*size/440,y:cy+(y-50)*size/440});}
+  else for(let i=0;i<particles.length;i++){const a=i/particles.length*Math.PI*2;let x,y;if(phase%3===1){const turn=a*3,rad=size*.35*Math.sin(a);x=Math.cos(turn)*rad;y=Math.cos(a)*size*.3;}else{const t=i/particles.length*3,edge=Math.floor(t),f=t-edge,verts=[[0,-.4],[.4,.3],[-.4,.3]];x=(verts[edge][0]*(1-f)+verts[(edge+1)%3][0]*f)*size;y=(verts[edge][1]*(1-f)+verts[(edge+1)%3][1]*f)*size;}points.push({x:cx+x,y:cy+y});}
+  targets=particles.map((_,i)=>points.length?points[Math.floor(i*points.length/particles.length)]:{x:cx,y:cy});phase++;next=clock+7000;
+ }
+ function draw(time){const dt=last?Math.min(time-last,60):16;last=time;clock+=dt;if(clock>=next)shape();ctx.clearRect(0,0,w,h);
+  for(const s of stars){const a=.18+.35*(.5+.5*Math.sin(clock*.0005+s.p));ctx.fillStyle=`rgba(160,255,196,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
+  particles.forEach((p,i)=>{const t=targets[i];p.x+=(t.x-p.x)*Math.min(dt*.0018,.12);p.y+=(t.y-p.y)*Math.min(dt*.0018,.12);const near=Math.abs(p.x-w*.5)<230&&Math.abs(p.y-h*.5)<260;ctx.fillStyle=near?'rgba(92,255,144,.06)':'rgba(92,255,144,.42)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});
+  raf=0;if(!paused&&!document.hidden)raf=requestAnimationFrame(draw);
+ }
+ function sync(){cancelAnimationFrame(raf);raf=0;last=0;document.body.classList.toggle('paused',paused);if(!document.hidden){if(paused)draw(performance.now());else raf=requestAnimationFrame(draw);}}
+ window.addEventListener('robotcyb-interface-language',sync);document.addEventListener('visibilitychange',sync);let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{resize();sync();},120);});addEventListener('pagehide',()=>cancelAnimationFrame(raf));resize();sync();
+})();
+
+// Locally synthesized ambient pad; browser autoplay policy remains authoritative.
+(()=>{
+ let context=null,disposed=false,watchdog=null;
+ const onLogin=()=>['/','/login','/login/'].includes(location.pathname);
+ function create(){
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;const next=new Audio();
+  const master=next.createGain(),filter=next.createBiquadFilter();master.gain.setValueAtTime(0,next.currentTime);master.gain.linearRampToValueAtTime(.9,next.currentTime+2);filter.type='lowpass';filter.frequency.value=850;filter.Q.value=.3;filter.connect(master);master.connect(next.destination);
+  [130.813,195.998,261.626,391.995].forEach((frequency,i)=>{const tone=next.createOscillator(),volume=next.createGain(),drift=next.createOscillator(),depth=next.createGain();tone.type='sine';tone.frequency.value=frequency;tone.detune.value=[-3,2,-2,3][i];volume.gain.value=.007;drift.frequency.value=.025+i*.007;depth.gain.value=.002;drift.connect(depth);depth.connect(volume.gain);tone.connect(volume);volume.connect(filter);tone.start();drift.start();});return next;
+ }
+ async function start(){if(disposed||document.hidden||!onLogin())return;try{if(watchdog===null)watchdog=window.setInterval(()=>{if(!onLogin())leave();},250);const current=context||=create();if(current&&current.state!=='running')await current.resume();if(current&&(disposed||document.hidden||!onLogin()||current!==context))await current.close();}catch{/* Retry only on a later normal user interaction. */}}
+ function stop(){const previous=context;context=null;previous?.close().catch(()=>{});}
+ document.addEventListener('pointerdown',start,true);document.addEventListener('keydown',start,true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)context?.suspend().catch(()=>{});else start();});
+ const leave=()=>{disposed=true;if(watchdog!==null){window.clearInterval(watchdog);watchdog=null;}stop();};
+ window.addEventListener('robotcyb-login-complete',leave);window.addEventListener('pagehide',leave);
+ window.addEventListener('pageshow',event=>{if(event.persisted){disposed=false;start();}});start();
+})();
+</script>
+</body></html>
