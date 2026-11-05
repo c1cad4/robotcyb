@@ -24,6 +24,6 @@
  };
  addEventListener('DOMContentLoaded',()=>{
   const form=document.querySelector('form');if(!form?.querySelector('input[name=password]'))return;
-  if(!api){const p=form.querySelector('p[role=status]');if(p)p.textContent='Платформа обновлена. Подключение сервера Mac ещё настраивается; вход временно недоступен.';form.querySelectorAll('input,button').forEach(e=>e.disabled=true);}
+  if(!api){const p=form.querySelector('p[role=status]');if(p){p.textContent='STATUS: BEYOND REALITY\nCONNECTION: TEMPORARILY LOST\nEVOLUTION: IN PROGRESS\nFROM INFINITY TO ETERNITY ∞';p.style.whiteSpace='pre-line';}form.querySelectorAll('input,button').forEach(e=>e.disabled=true);}
  });
 })();
