@@ -1,9 +1,15 @@
-# RobotCYB platform deployment
+[**◈ C1CAD4**](https://github.com/c1cad4)　/　`INTERFACE`　/　`WEB`
 
-The website is being updated from the old landing page to the existing RobotCYB platform.
+# RobotCYB
 
-The original RobotCYB login design is preserved. The Mac API is not connected yet: login is explicitly unavailable and no password is transmitted. Static GitHub Pages publication does not start inference.
+**The public web interface for RobotCYB.**
 
-The complete personal-space frontend and reviewed Mac API connection are the next deployment stage. Model weights, private databases, keys and recordings stay on the Mac.
+Start at [index.html](index.html). [Public configuration](public-config.js) selects the API origin and [the transport adapter](public-transport.js) handles requests. Authentication and model inference require a separate backend.
 
-Rollback checkpoint: `d79ed08c97ccef7cb3a0c4d2a93ad86d545729d2`, branch `codex/backup-before-platform-20261104`.
+`python3 -m http.server 8000 --bind 127.0.0.1` → [local preview](http://127.0.0.1:8000/)
+
+**Check** · `node --test tests/*.test.cjs`. Use test data for the preview and keep credentials out of public configuration.
+
+---
+
+[Login](login/) · [Privacy](privacy/) · [Tests](tests/) · [License](LICENSE)
